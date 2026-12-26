@@ -1,6 +1,7 @@
 ---
 import { sitio } from '../datos/sitio';
 import { esPendiente } from '../lib/pendientes';
+import Isotipo from './Isotipo.astro';
 
 const instagram = sitio.contacto.instagram;
 ---
@@ -8,7 +9,10 @@ const instagram = sitio.contacto.instagram;
 <footer class="banda banda--oscura pie">
   <div class="contenedor fila">
     <p class="quien">
-      <span class="marca">{sitio.nombre}</span>
+      <span class="marca">
+        <Isotipo />
+        {sitio.nombre}
+      </span>
       <span class="lugar">{sitio.pie.lugar}</span>
     </p>
     <p class="enlaces">
@@ -43,6 +47,9 @@ const instagram = sitio.contacto.instagram;
   }
 
   .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: 1.125rem;
     font-weight: 800;
     font-stretch: 112%;

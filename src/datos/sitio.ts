@@ -17,7 +17,7 @@ export const sitio = {
   contacto: {
     // Solo números, con 549 adelante. Ejemplo: 5491123456789
     whatsapp: 'A COMPLETAR: WhatsApp de contacto',
-    mail: 'A COMPLETAR: mail de contacto',
+    mail: 'mateomorbi19@gmail.com',
     // Sin arroba. Ejemplo: mateomrb
     instagram: 'mateomrb',
     // Ejemplo: Lunes a viernes de 9 a 18

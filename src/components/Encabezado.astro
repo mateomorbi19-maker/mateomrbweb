@@ -1,7 +1,7 @@
 ---
 // Cabecera sin menú: solo la marca. En las páginas internas la marca lleva al inicio.
-// Cuando esté el logo, va acá en lugar del nombre escrito.
 import { sitio } from '../datos/sitio';
+import Isotipo from './Isotipo.astro';
 
 interface Props {
   enlace?: boolean;
@@ -15,10 +15,14 @@ const { enlace = false } = Astro.props;
     {
       enlace ? (
         <a class="marca" href="/">
+          <Isotipo />
           {sitio.nombre}
         </a>
       ) : (
-        <span class="marca">{sitio.nombre}</span>
+        <span class="marca">
+          <Isotipo />
+          {sitio.nombre}
+        </span>
       )
     }
   </div>
@@ -30,6 +34,9 @@ const { enlace = false } = Astro.props;
   }
 
   .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: 1.125rem;
     font-weight: 800;
     font-stretch: 112%;
