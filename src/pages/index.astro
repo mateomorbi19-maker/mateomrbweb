@@ -1,0 +1,16 @@
+---
+import '../styles/base.css';
+import { sitio } from '../datos/sitio';
+---
+
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sitio.meta.titulo}</title>
+    <meta name="description" content={sitio.meta.descripcion} />
+  </head>
+  <body>
+    <h1>{sitio.titulo}</h1>
+  </body>
+</html>

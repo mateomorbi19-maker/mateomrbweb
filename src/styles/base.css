@@ -1,0 +1,41 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Todos los colores del sitio salen de este bloque. */
+:root {
+  --verde: #1b5e3f;
+  --verde-oscuro: #0f2e22;
+  --amarillo: #ffb703;
+  --claro: #f4f7f2;
+  --texto: #13231b;
+  --texto-secundario: #4a5f54;
+  --sobre-verde: #ffffff;
+  --sobre-verde-secundario: #cfe3d8;
+
+  --letra: 'Archivo Variable', system-ui, sans-serif;
+
+  /* El sitio se ve igual con el celular en tema oscuro. */
+  color-scheme: only light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--letra);
+  color: var(--texto);
+  background: var(--claro);
+  line-height: 1.5;
+  overflow-x: clip;
+}

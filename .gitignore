@@ -1,0 +1,17 @@
+# Documentos internos: el repositorio es publico
+docs/
+
+# Dependencias y compilados
+node_modules/
+dist/
+.astro/
+
+# Claves y configuracion local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Material de trabajo interno
+marca/
+Claude.md
