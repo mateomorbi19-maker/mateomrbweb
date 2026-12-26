@@ -1,4 +1,6 @@
 ---
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
 import Video from '../components/Video.astro';
 import { sitio } from '../datos/sitio';
 import Base from '../layouts/Base.astro';
@@ -7,22 +9,24 @@ const g = sitio.gracias;
 ---
 
 <Base titulo={`Pedido recibido | ${sitio.nombre}`} indexar={false}>
-  <header class="encabezado">
-    <a class="marca" href="/">{sitio.nombre}</a>
-  </header>
+  <Encabezado enlace />
 
-  <main class="gracias">
+  <main class="banda banda--clara">
+    <div class="contenedor lectura">
     <!-- Sin JavaScript queda «Listo. Ya recibí tu pedido.» -->
-    <h1><span data-saludo>{g.saludo}</span>. {g.titulo}</h1>
+    <h1 class="titular"><span data-saludo>{g.saludo}</span>. {g.titulo}</h1>
 
     <h2>{g.comoSeguimos}</h2>
-    <ol>
+    <ol class="pasos">
       {g.pasos.map((paso) => <li>{paso}</li>)}
     </ol>
 
     <p>{g.video}</p>
     <Video />
+    </div>
   </main>
+
+  <Pie />
 </Base>
 
 <script is:inline define:vars={{ saludo: g.saludo }}>
@@ -34,3 +38,31 @@ const g = sitio.gracias;
     // Sin almacenamiento disponible queda el saludo sin nombre.
   }
 </script>
+
+<style>
+  .pasos {
+    margin-top: 0.75rem;
+    counter-reset: paso;
+  }
+
+  .pasos li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--raya);
+    counter-increment: paso;
+  }
+
+  .pasos li:last-child {
+    border-bottom: 1px solid var(--raya);
+  }
+
+  .pasos li::before {
+    content: counter(paso);
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 78%;
+    color: var(--verde);
+  }
+</style>

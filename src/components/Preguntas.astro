@@ -1,0 +1,102 @@
+---
+// Preguntas frecuentes. Cada una se abre y se cierra sin JavaScript.
+import { sitio } from '../datos/sitio';
+
+const { titulo, items } = sitio.preguntas;
+---
+
+<section class="banda banda--blanca">
+  <div class="contenedor grilla">
+    <h2 class="titular titulo-seccion">{titulo}</h2>
+    <div class="lista">
+      {
+        items.map((item) => (
+          <details>
+            <summary>{item.pregunta}</summary>
+            <p>{item.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grilla {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  details {
+    border-top: 1px solid var(--raya);
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--raya);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.9rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* El signo más, que al abrir gira y queda como una cruz. */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    background:
+      linear-gradient(var(--verde), var(--verde)) center / 100% 2px no-repeat,
+      linear-gradient(var(--verde), var(--verde)) center / 2px 100% no-repeat;
+  }
+
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  summary:hover {
+    color: var(--verde);
+  }
+
+  details p {
+    padding-bottom: 1.25rem;
+    color: var(--tinta-2);
+    max-width: 56ch;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after {
+      transition: transform 0.2s ease;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      grid-template-columns: 4fr 8fr;
+      column-gap: 3.5rem;
+      align-items: start;
+    }
+
+    summary {
+      font-size: 1.25rem;
+    }
+
+    details p {
+      font-size: 1.125rem;
+    }
+  }
+</style>

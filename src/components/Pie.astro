@@ -1,0 +1,75 @@
+---
+import { sitio } from '../datos/sitio';
+import { esPendiente } from '../lib/pendientes';
+
+const instagram = sitio.contacto.instagram;
+---
+
+<footer class="banda banda--oscura pie">
+  <div class="contenedor fila">
+    <p class="quien">
+      <span class="marca">{sitio.nombre}</span>
+      <span class="lugar">{sitio.pie.lugar}</span>
+    </p>
+    <p class="enlaces">
+      {
+        esPendiente(instagram) ? (
+          <mark class="pendiente">{instagram}</mark>
+        ) : (
+          <a href={`https://www.instagram.com/${instagram}/`} rel="noopener">
+            Instagram
+          </a>
+        )
+      }
+      <a href="/privacidad">{sitio.pie.privacidad}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-block: 2.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .fila {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .quien {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .marca {
+    font-size: 1.125rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  .lugar {
+    color: var(--tinta-2);
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  @media (min-width: 60rem) {
+    .fila {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

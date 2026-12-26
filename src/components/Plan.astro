@@ -1,0 +1,117 @@
+---
+// El plan y su precio. El precio es lo más grande de la sección.
+import { sitio } from '../datos/sitio';
+import Dato from './Dato.astro';
+
+const { plan, precio, boton } = sitio;
+---
+
+<section class="banda banda--amarilla">
+  <div class="contenedor grilla">
+    <div class="cifra">
+      <h2 class="titular titulo-seccion">{plan.titulo}</h2>
+      <p class="precio">
+        <strong class="titular"><Dato valor={precio.monto} /></strong>
+        <span>{precio.periodo}</span>
+      </p>
+    </div>
+
+    <div class="detalle">
+      <ul>
+        {plan.condiciones.map((condicion) => <li>{condicion}</li>)}
+      </ul>
+      <p class="garantia">
+        <strong>{plan.garantia.titulo}.</strong>
+        {plan.garantia.texto}
+      </p>
+      <p class="nota">{plan.nota}</p>
+      <a class="boton boton--oscuro" href="#formulario">{boton.texto}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grilla {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .precio {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+
+  .precio strong {
+    font-size: clamp(4.75rem, 21vw, 9rem);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .precio span {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  li {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--raya);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--raya);
+  }
+
+  .garantia {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radio);
+    background: var(--verde-oscuro);
+    color: var(--sobre-verde);
+  }
+
+  .garantia strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-stretch: 78%;
+    color: var(--amarillo);
+  }
+
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .boton {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      grid-template-columns: 7fr 5fr;
+      column-gap: 3.5rem;
+    }
+
+    /* El título arriba, a la altura de la lista; el precio abajo, a la altura del botón. */
+    .cifra {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .precio strong {
+      font-size: clamp(8rem, 15vw, 13rem);
+    }
+
+    .precio span {
+      font-size: 1.75rem;
+    }
+  }
+</style>

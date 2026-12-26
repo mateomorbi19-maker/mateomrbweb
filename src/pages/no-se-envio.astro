@@ -1,5 +1,7 @@
 ---
 import Dato from '../components/Dato.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
 import { sitio } from '../datos/sitio';
 import Base from '../layouts/Base.astro';
 import { esPendiente } from '../lib/pendientes';
@@ -10,12 +12,11 @@ const numero = sitio.contacto.whatsapp;
 ---
 
 <Base titulo={`No se pudo enviar | ${sitio.nombre}`} indexar={false}>
-  <header class="encabezado">
-    <a class="marca" href="/">{sitio.nombre}</a>
-  </header>
+  <Encabezado enlace />
 
-  <main class="no-se-envio">
-    <h1>{n.titulo}</h1>
+  <main class="banda banda--clara">
+    <div class="contenedor lectura">
+    <h1 class="titular">{n.titulo}</h1>
     <p>{n.texto}</p>
     {
       esPendiente(numero) ? (
@@ -29,5 +30,8 @@ const numero = sitio.contacto.whatsapp;
       )
     }
     <p><a href="/#formulario">Volver al formulario</a></p>
+    </div>
   </main>
+
+  <Pie />
 </Base>

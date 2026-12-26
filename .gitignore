@@ -15,3 +15,9 @@ dist/
 # Material de trabajo interno
 marca/
 Claude.md
+
+# Skills y configuracion de agentes instaladas en el proyecto
+.claude/
+.agents/
+.taste-skill/
+skills-lock.json

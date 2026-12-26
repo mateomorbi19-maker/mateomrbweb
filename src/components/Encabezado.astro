@@ -1,0 +1,39 @@
+---
+// Cabecera sin menú: solo la marca. En las páginas internas la marca lleva al inicio.
+// Cuando esté el logo, va acá en lugar del nombre escrito.
+import { sitio } from '../datos/sitio';
+
+interface Props {
+  enlace?: boolean;
+}
+
+const { enlace = false } = Astro.props;
+---
+
+<header class="banda banda--verde encabezado">
+  <div class="contenedor">
+    {
+      enlace ? (
+        <a class="marca" href="/">
+          {sitio.nombre}
+        </a>
+      ) : (
+        <span class="marca">{sitio.nombre}</span>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    padding-block: 1.25rem;
+  }
+
+  .marca {
+    font-size: 1.125rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+</style>

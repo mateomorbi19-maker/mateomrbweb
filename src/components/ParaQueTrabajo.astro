@@ -1,0 +1,68 @@
+---
+// Los cinco resultados, en letra grande: es el cambio de escala de la página.
+import { sitio } from '../datos/sitio';
+
+const { titulo, items } = sitio.queCambia;
+---
+
+<section class="banda banda--oscura">
+  <div class="contenedor">
+    <h2>{titulo}</h2>
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <h3 class="titular">{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+
+  ul {
+    margin-top: 1.25rem;
+  }
+
+  li {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--raya);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  h3 {
+    font-size: clamp(2rem, 5.6vw, 3.75rem);
+  }
+
+  p {
+    margin-top: 0.6rem;
+    color: var(--tinta-2);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 60rem) {
+    li {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      column-gap: 3.5rem;
+      align-items: last baseline;
+      padding-block: 2rem;
+    }
+
+    p {
+      margin-top: 0;
+      font-size: 1.125rem;
+    }
+  }
+</style>

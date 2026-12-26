@@ -1,0 +1,87 @@
+---
+// Los tres pasos, uno por renglón.
+import { sitio } from '../datos/sitio';
+
+const { titulo, pasos } = sitio.comoFunciona;
+---
+
+<section class="banda banda--blanca">
+  <div class="contenedor">
+    <h2 class="titular titulo-seccion">{titulo}</h2>
+    <ol>
+      {
+        pasos.map((paso) => (
+          <li>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol {
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    counter-reset: paso;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.75rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--raya);
+    counter-increment: paso;
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--raya);
+  }
+
+  li::before {
+    content: counter(paso);
+    grid-row: 1 / span 2;
+    font-size: 3.25rem;
+    font-weight: 800;
+    font-stretch: 78%;
+    line-height: 0.85;
+    color: var(--verde);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    margin-top: 0.3rem;
+    color: var(--tinta-2);
+    max-width: 46ch;
+  }
+
+  @media (min-width: 60rem) {
+    li {
+      grid-template-columns: 7rem 5fr 6fr;
+      column-gap: 2rem;
+      align-items: baseline;
+      padding-block: 1.9rem;
+    }
+
+    li::before {
+      grid-row: auto;
+      font-size: 4.5rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin-top: 0;
+      font-size: 1.125rem;
+    }
+  }
+</style>

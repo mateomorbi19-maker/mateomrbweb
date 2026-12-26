@@ -1,18 +1,19 @@
 ---
 import Dato from '../components/Dato.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
 import { sitio } from '../datos/sitio';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base titulo={`Política de privacidad | ${sitio.nombre}`} indexar={false}>
-  <header class="encabezado">
-    <a class="marca" href="/">{sitio.nombre}</a>
-  </header>
+  <Encabezado enlace />
 
-  <main class="privacidad-pagina">
+  <main class="banda banda--clara">
+    <div class="contenedor lectura">
     <p class="aviso-borrador">Borrador para revisar con un profesional.</p>
 
-    <h1>Política de privacidad</h1>
+    <h1 class="titular">Política de privacidad</h1>
 
     <h2>Qué datos guardo</h2>
     <p>
@@ -44,5 +45,21 @@ import Base from '../layouts/Base.astro';
     </p>
 
     <p><a href="/">Volver al inicio</a></p>
+    </div>
   </main>
+
+  <Pie />
 </Base>
+
+<style>
+  .aviso-borrador {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    background: #ffe08a;
+    color: #5c3b00;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+</style>

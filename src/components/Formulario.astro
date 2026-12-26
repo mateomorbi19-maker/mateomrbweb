@@ -12,8 +12,12 @@ const grupos = [
 ];
 ---
 
-<section id="formulario" class="formulario" aria-labelledby="formulario-titulo">
-  <h2 id="formulario-titulo">{f.titulo}</h2>
+<section id="formulario" class="banda banda--clara formulario" aria-labelledby="formulario-titulo">
+  <div class="contenedor grilla">
+  <div class="presentacion">
+    <h2 id="formulario-titulo" class="titular titulo-seccion">{f.titulo}</h2>
+    <p class="presentacion-nota">{sitio.boton.nota}</p>
+  </div>
 
   <!--
     Sin JavaScript se ve entero y se envía como un formulario común.
@@ -66,7 +70,7 @@ const grupos = [
     <fieldset class="paso" data-paso>
       <legend class="pregunta">{f.datos.titulo}</legend>
 
-      <label for="campo-nombre">{f.datos.nombre}</label>
+      <label for="campo-nombre" class="rotulo">{f.datos.nombre}</label>
       <input
         id="campo-nombre"
         name="nombre"
@@ -80,7 +84,7 @@ const grupos = [
       />
       <p class="error" id="error-nombre" data-error="nombre" hidden></p>
 
-      <label for="campo-whatsapp">{f.datos.whatsapp}</label>
+      <label for="campo-whatsapp" class="rotulo">{f.datos.whatsapp}</label>
       <input
         id="campo-whatsapp"
         name="whatsapp"
@@ -95,7 +99,7 @@ const grupos = [
       <p class="ayuda" id="ayuda-whatsapp">{f.datos.whatsappAyuda}</p>
       <p class="error" id="error-whatsapp" data-error="whatsapp" hidden></p>
 
-      <label for="campo-mail">{f.datos.mail}</label>
+      <label for="campo-mail" class="rotulo">{f.datos.mail}</label>
       <input
         id="campo-mail"
         name="mail"
@@ -109,7 +113,7 @@ const grupos = [
       />
       <p class="error" id="error-mail" data-error="mail" hidden></p>
 
-      <label for="campo-negocio">{f.datos.negocioLink}</label>
+      <label for="campo-negocio" class="rotulo">{f.datos.negocioLink}</label>
       <input
         id="campo-negocio"
         name="negocioLink"
@@ -152,8 +156,240 @@ const grupos = [
 
     <p class="privacidad"><a href="/privacidad">{sitio.pie.privacidad}</a></p>
   </form>
+  </div>
 </section>
 
 <script>
   import '../scripts/formulario';
 </script>
+
+<style>
+  .formulario {
+    scroll-margin-top: 0;
+  }
+
+  .grilla {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .presentacion-nota {
+    margin-top: 0.9rem;
+    color: var(--tinta-2);
+  }
+
+  form {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border-radius: 10px;
+    background: var(--blanco);
+    box-shadow: 0 0 0 1px var(--raya);
+  }
+
+  .progreso {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--verde);
+    font-variant-numeric: tabular-nums;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  .pregunta {
+    display: block;
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.3125rem, 2.4vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .rotulo {
+    display: block;
+    margin: 1.1rem 0 0.35rem;
+    font-weight: 600;
+  }
+
+  .pregunta + .rotulo {
+    margin-top: 0;
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  input[type='email'] {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 4px;
+    background: var(--blanco);
+    color: var(--texto);
+    font: inherit;
+  }
+
+  input::placeholder {
+    color: #5d6f65;
+    opacity: 1;
+    font-size: 0.9375rem;
+  }
+
+  input[type='text']:focus-visible,
+  input[type='tel']:focus-visible,
+  input[type='email']:focus-visible {
+    border-color: var(--verde);
+    outline: 2px solid var(--verde);
+    outline-offset: 0;
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .opciones {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .opcion input {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: var(--verde);
+  }
+
+  .opcion:hover {
+    border-color: var(--verde);
+  }
+
+  .opcion:has(input:checked) {
+    border-color: var(--verde);
+    background: #e9f1ec;
+    box-shadow: inset 0 0 0 1px var(--verde);
+  }
+
+  .opcion:has(input:focus-visible) {
+    outline: 3px solid var(--verde);
+    outline-offset: 2px;
+  }
+
+  .opcion input:focus-visible {
+    outline: 0;
+  }
+
+  .ayuda {
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+    color: var(--tinta-2);
+  }
+
+  .error {
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--error);
+  }
+
+  .antes-de-enviar {
+    margin-top: 1.4rem;
+    color: var(--tinta-2);
+  }
+
+  .horario {
+    display: block;
+  }
+
+  /* Trampa para robots: fuera de la vista. */
+  .trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .acciones .boton {
+    flex: 1 1 12rem;
+  }
+
+  .boton-secundario {
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .fallo {
+    padding: 1rem;
+    border-radius: 4px;
+    background: #fbe9e6;
+    color: #7c1c13;
+    font-weight: 600;
+  }
+
+  .fallo .boton {
+    margin-top: 0.75rem;
+  }
+
+  .privacidad {
+    font-size: 0.875rem;
+    color: var(--tinta-2);
+  }
+
+  @media (min-width: 75rem) {
+    .formulario {
+      /* Deja lugar al video de la primera pantalla, que baja hasta acá. */
+      padding-top: calc(var(--tramo) + 4rem);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      grid-template-columns: 5fr 7fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .presentacion {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+</style>

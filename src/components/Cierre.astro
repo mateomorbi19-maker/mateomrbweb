@@ -1,0 +1,42 @@
+---
+// Última invitación antes del pie.
+import { sitio } from '../datos/sitio';
+---
+
+<section class="banda banda--verde">
+  <div class="contenedor grilla">
+    <h2 class="titular">{sitio.cierre.texto}</h2>
+    <div class="accion">
+      <a class="boton" href="#formulario">{sitio.boton.texto}</a>
+      <p class="boton-nota">{sitio.boton.nota}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grilla {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  h2 {
+    font-size: clamp(2.375rem, 6.6vw, 4.75rem);
+    max-width: 16ch;
+  }
+
+  .boton {
+    width: 100%;
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      grid-template-columns: 7fr 5fr;
+      column-gap: 3.5rem;
+      align-items: end;
+    }
+
+    .boton {
+      width: auto;
+    }
+  }
+</style>

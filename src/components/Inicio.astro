@@ -1,0 +1,139 @@
+---
+// Primera pantalla: promesa, para quién es, video y botón, en ese orden.
+import { sitio } from '../datos/sitio';
+import Video from './Video.astro';
+
+// La segunda mitad del título, después de la coma, va en el color de acento.
+const corte = sitio.titulo.indexOf(', ');
+const primera = corte === -1 ? sitio.titulo : sitio.titulo.slice(0, corte + 1);
+const segunda = corte === -1 ? '' : sitio.titulo.slice(corte + 2);
+---
+
+<section class="banda banda--verde inicio">
+  <div class="contenedor grilla">
+    <h1 class="titular">
+      {primera}{' '}{segunda && <span class="acento">{segunda}</span>}
+    </h1>
+    <p class="bajada">{sitio.bajada}</p>
+    <p class="para-quien">{sitio.paraQuien}</p>
+    <div class="bloque-video">
+      <p class="video-linea">{sitio.video.linea}</p>
+      <Video />
+    </div>
+    <div class="accion">
+      <a class="boton" href="#formulario">{sitio.boton.texto}</a>
+      <p class="boton-nota">{sitio.boton.nota}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inicio {
+    padding-top: clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .grilla {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(2.625rem, 7.6vw, 6.75rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .acento {
+    color: var(--amarillo);
+  }
+
+  .bajada {
+    font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
+    line-height: 1.4;
+    max-width: 38ch;
+  }
+
+  .para-quien {
+    color: var(--tinta-2);
+    max-width: 44ch;
+  }
+
+  .bloque-video {
+    margin-top: 0.75rem;
+  }
+
+  .video-linea {
+    margin-bottom: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--tinta-2);
+  }
+
+  .accion {
+    margin-top: 0.5rem;
+  }
+
+  .accion .boton {
+    width: 100%;
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      grid-template-columns: 7fr 5fr;
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas:
+        'titulo titulo'
+        'bajada bajada'
+        'video quien'
+        'video accion';
+      column-gap: 3.5rem;
+      row-gap: 1.25rem;
+    }
+
+    h1 {
+      grid-area: titulo;
+    }
+
+    .bajada {
+      grid-area: bajada;
+      max-width: 46ch;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Arranca a la altura del marco del video, no de la línea que lo presenta. */
+    .para-quien {
+      grid-area: quien;
+      margin-top: 2rem;
+      font-size: 1.125rem;
+    }
+
+    .bloque-video {
+      grid-area: video;
+      margin-top: 0;
+    }
+
+    .accion {
+      grid-area: accion;
+      margin-top: 0.25rem;
+    }
+
+    .accion .boton {
+      width: auto;
+    }
+  }
+
+  /* En pantallas anchas el video cruza el borde de la banda y se apoya sobre la sección siguiente. */
+  @media (min-width: 75rem) {
+    .inicio {
+      padding-bottom: 0;
+    }
+
+    .bloque-video {
+      margin-bottom: -4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .accion {
+      padding-bottom: 2.5rem;
+    }
+  }
+</style>

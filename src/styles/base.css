@@ -5,13 +5,23 @@
   --verde: #1b5e3f;
   --verde-oscuro: #0f2e22;
   --amarillo: #ffb703;
+  --amarillo-fuerte: #f0a600;
   --claro: #f4f7f2;
+  --blanco: #ffffff;
   --texto: #13231b;
   --texto-secundario: #4a5f54;
   --sobre-verde: #ffffff;
   --sobre-verde-secundario: #cfe3d8;
+  --borde-campo: #6f8177;
+  --error: #a3261b;
 
   --letra: 'Archivo Variable', system-ui, sans-serif;
+
+  /* Medidas que se repiten en todas las secciones. */
+  --ancho: 72rem;
+  --lado: clamp(1.25rem, 5vw, 3rem);
+  --tramo: clamp(3.5rem, 9vw, 6.5rem);
+  --radio: 6px;
 
   /* El sitio se ve igual con el celular en tema oscuro. */
   color-scheme: only light;
@@ -34,78 +44,208 @@ html {
 body {
   margin: 0;
   font-family: var(--letra);
+  font-size: 1.0625rem;
+  line-height: 1.5;
   color: var(--texto);
   background: var(--claro);
-  line-height: 1.5;
   overflow-x: clip;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* --- Estilos provisorios, hasta la etapa de diseño --- */
-
-main,
-.encabezado,
-.pie {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 1rem;
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
 }
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--amarillo);
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco, var(--verde));
+  outline-offset: 3px;
+}
+
+/* --- Bandas de color: cada sección ocupa todo el ancho con su fondo --- */
+
+.banda {
+  --tinta: var(--texto);
+  --tinta-2: var(--texto-secundario);
+  --raya: rgb(19 35 27 / 0.16);
+  --foco: var(--verde);
+  padding-block: var(--tramo);
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+.banda--clara {
+  --fondo: var(--claro);
+}
+
+.banda--blanca {
+  --fondo: var(--blanco);
+}
+
+.banda--verde {
+  --fondo: var(--verde);
+  --tinta: var(--sobre-verde);
+  --tinta-2: var(--sobre-verde-secundario);
+  --raya: rgb(255 255 255 / 0.24);
+  --foco: var(--amarillo);
+}
+
+.banda--oscura {
+  --fondo: var(--verde-oscuro);
+  --tinta: var(--sobre-verde);
+  --tinta-2: var(--sobre-verde-secundario);
+  --raya: rgb(255 255 255 / 0.2);
+  --foco: var(--amarillo);
+}
+
+.banda--amarilla {
+  --fondo: var(--amarillo);
+  --tinta-2: var(--texto);
+  --raya: rgb(19 35 27 / 0.28);
+  --foco: var(--texto);
+}
+
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho) + 2 * var(--lado));
+  margin-inline: auto;
+  padding-inline: var(--lado);
+}
+
+/* --- Letra de títulos: Archivo angosta y pesada --- */
+
+.titular {
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.titulo-seccion {
+  font-size: clamp(2.125rem, 5.4vw, 3.5rem);
+}
+
+/* --- Botones --- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--amarillo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--amarillo-fuerte);
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+.boton[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.boton--oscuro {
+  background: var(--texto);
+  color: var(--blanco);
+}
+
+.boton--oscuro:hover {
+  background: var(--verde-oscuro);
+}
+
+.boton-nota {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .boton {
+    transition:
+      background-color 0.15s ease,
+      transform 0.1s ease;
+  }
+}
+
+/* --- Datos que todavía faltan: quedan a la vista hasta completarlos --- */
 
 .pendiente {
   background: #ffe08a;
   color: #5c3b00;
   padding: 0 0.3em;
   outline: 2px dashed #b36b00;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.trampa {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+/* --- Páginas de una sola columna: gracias, no se envió, privacidad --- */
+
+.lectura {
+  max-width: calc(42rem + 2 * var(--lado));
 }
 
-.error {
-  color: #a3261b;
-  margin: 0.25rem 0 0;
+.lectura h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
 }
 
-.boton {
-  display: inline-block;
-  background: var(--amarillo);
-  color: var(--texto);
-  font: inherit;
+.lectura h2 {
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  padding: 0.9rem 1.2rem;
-  border: 0;
-  border-radius: 0.6rem;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-.formulario input[type='text'],
-.formulario input[type='tel'],
-.formulario input[type='email'] {
-  display: block;
-  width: 100%;
-  font: inherit;
-  padding: 0.7rem;
+.lectura p {
+  margin-top: 0.9rem;
+  max-width: 62ch;
 }
 
-.opcion {
-  display: block;
-  padding: 0.5rem 0;
+.lectura .boton {
+  margin-top: 1.5rem;
 }
 
-.video-marco {
-  aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--texto-secundario);
-}
-
-.video-marco iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+.lectura .video {
+  margin-top: 1.25rem;
 }
