@@ -99,7 +99,6 @@ export const sitio = {
     condiciones: [
       'Sin costo de implementación.',
       'Queda funcionando en una semana.',
-      'Se paga por transferencia bancaria.',
     ],
     garantia: {
       titulo: 'Garantía de 30 días',
