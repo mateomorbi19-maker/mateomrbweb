@@ -179,7 +179,7 @@ export const sitio = {
       negocioLinkAyuda: 'Si no tenés ficha, pegá tu Instagram.',
     },
     lineaAntesDeEnviar: 'Te escribo por WhatsApp dentro de la hora, en horario laboral.',
-    enviar: 'Pedir mi demo y mi diagnóstico',
+    enviar: 'Pedir demo y diagnóstico',
     enviando: 'Enviando...',
     siguiente: 'Siguiente',
     volver: 'Volver',
