@@ -11,7 +11,7 @@ export const sitio = {
   meta: {
     titulo: 'Mateo Morbiducci | Más consultas para tu negocio de servicios',
     descripcion:
-      'Te muestro gratis cómo quedaría tu negocio para recibir más consultas y no perder presupuestos. Un solo plan, sin contrato y con garantía de 30 días.',
+      'Te muestro gratis cómo quedaría tu negocio para recibir más consultas y no perder presupuestos. Un solo plan, con garantía de 30 días.',
   },
 
   contacto: {
@@ -98,7 +98,6 @@ export const sitio = {
     titulo: 'Un solo plan',
     condiciones: [
       'Sin costo de implementación.',
-      'Sin contrato: te vas cuando quieras.',
       'Queda funcionando en una semana.',
       'Se paga por transferencia bancaria.',
     ],
@@ -144,11 +143,6 @@ export const sitio = {
       {
         pregunta: '¿En cuánto tiempo queda funcionando?',
         respuesta: 'En una semana desde que arrancamos.',
-      },
-      {
-        pregunta: '¿Hay contrato o permanencia?',
-        respuesta:
-          'No. Es mes a mes y te vas cuando quieras. Los primeros 30 días tienen garantía de devolución.',
       },
       {
         pregunta: '¿Cómo se paga?',
