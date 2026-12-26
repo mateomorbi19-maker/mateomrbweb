@@ -1,0 +1,12 @@
+---
+// Muestra un texto del archivo de datos. Si todavía falta, lo deja marcado a la vista.
+import { esPendiente } from '../lib/pendientes';
+
+interface Props {
+  valor: string;
+}
+
+const { valor } = Astro.props;
+---
+
+{esPendiente(valor) ? <mark class="pendiente">{valor}</mark> : valor}

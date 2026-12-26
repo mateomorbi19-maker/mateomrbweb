@@ -1,0 +1,33 @@
+---
+import Dato from '../components/Dato.astro';
+import { sitio } from '../datos/sitio';
+import Base from '../layouts/Base.astro';
+import { esPendiente } from '../lib/pendientes';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+
+const n = sitio.noSeEnvio;
+const numero = sitio.contacto.whatsapp;
+---
+
+<Base titulo={`No se pudo enviar | ${sitio.nombre}`} indexar={false}>
+  <header class="encabezado">
+    <a class="marca" href="/">{sitio.nombre}</a>
+  </header>
+
+  <main class="no-se-envio">
+    <h1>{n.titulo}</h1>
+    <p>{n.texto}</p>
+    {
+      esPendiente(numero) ? (
+        <p>
+          <Dato valor={numero} />
+        </p>
+      ) : (
+        <a class="boton" href={enlaceWhatsapp(numero, n.mensaje)} rel="noopener">
+          {sitio.formulario.falloBoton}
+        </a>
+      )
+    }
+    <p><a href="/#formulario">Volver al formulario</a></p>
+  </main>
+</Base>

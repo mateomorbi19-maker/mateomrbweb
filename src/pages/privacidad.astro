@@ -1,0 +1,48 @@
+---
+import Dato from '../components/Dato.astro';
+import { sitio } from '../datos/sitio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo={`Política de privacidad | ${sitio.nombre}`} indexar={false}>
+  <header class="encabezado">
+    <a class="marca" href="/">{sitio.nombre}</a>
+  </header>
+
+  <main class="privacidad-pagina">
+    <p class="aviso-borrador">Borrador para revisar con un profesional.</p>
+
+    <h1>Política de privacidad</h1>
+
+    <h2>Qué datos guardo</h2>
+    <p>
+      Los que escribís en el formulario de este sitio: a qué se dedica tu negocio, cómo te llegan hoy
+      las consultas, cuánto sale un trabajo promedio, para cuándo querés resolverlo, tu nombre, tu
+      WhatsApp, tu mail y el link de tu negocio.
+    </p>
+
+    <h2>Para qué los uso</h2>
+    <p>
+      Para escribirte por el pedido que hiciste, preparar tu demo y tu diagnóstico, y coordinar la
+      videollamada. No los vendo ni se los paso a nadie.
+    </p>
+
+    <h2>Dónde se guardan</h2>
+    <p>
+      En una base de datos en un servidor que administra {sitio.nombre}, el responsable de estos datos.
+    </p>
+
+    <h2>Cómo pedir que los corrija o los borre</h2>
+    <p>
+      Escribime a <Dato valor={sitio.contacto.mail} /> y lo hago. Es tu derecho de acceso,
+      rectificación y supresión según la Ley 25.326 de Protección de los Datos Personales.
+    </p>
+    <p>
+      La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende las
+      denuncias y reclamos de quienes resulten afectados en sus derechos por incumplimiento de las
+      normas vigentes en materia de protección de datos personales.
+    </p>
+
+    <p><a href="/">Volver al inicio</a></p>
+  </main>
+</Base>

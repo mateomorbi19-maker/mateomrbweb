@@ -1,0 +1,159 @@
+---
+import { OPCIONES_ORIGEN, OPCIONES_TRABAJO, OPCIONES_URGENCIA } from '../datos/formulario';
+import { sitio } from '../datos/sitio';
+import Dato from './Dato.astro';
+
+const f = sitio.formulario;
+
+const grupos = [
+  { nombre: 'origenConsultas', pregunta: f.origenConsultas.pregunta, opciones: OPCIONES_ORIGEN },
+  { nombre: 'trabajoPromedio', pregunta: f.trabajoPromedio.pregunta, opciones: OPCIONES_TRABAJO },
+  { nombre: 'urgencia', pregunta: f.urgencia.pregunta, opciones: OPCIONES_URGENCIA },
+];
+---
+
+<section id="formulario" class="formulario" aria-labelledby="formulario-titulo">
+  <h2 id="formulario-titulo">{f.titulo}</h2>
+
+  <!--
+    Sin JavaScript se ve entero y se envía como un formulario común.
+    Con JavaScript (src/scripts/formulario.ts) se muestra de a una pregunta.
+  -->
+  <form
+    method="post"
+    action="/api/consulta"
+    data-formulario
+    data-whatsapp={sitio.contacto.whatsapp}
+    data-saludo={sitio.noSeEnvio.mensaje}
+    data-enviando={f.enviando}
+  >
+    <p class="progreso" data-progreso aria-live="polite" hidden></p>
+
+    <div class="paso" data-paso>
+      <label for="campo-rubro" class="pregunta">{f.rubro.pregunta}</label>
+      <input
+        id="campo-rubro"
+        name="rubro"
+        type="text"
+        required
+        minlength="2"
+        maxlength="80"
+        placeholder={f.rubro.ejemplo}
+        autocomplete="organization-title"
+        aria-describedby="error-rubro"
+        data-mensaje="Contame a qué se dedica tu negocio."
+      />
+      <p class="error" id="error-rubro" data-error="rubro" hidden></p>
+    </div>
+
+    {
+      grupos.map((g) => (
+        <fieldset class="paso" data-paso aria-describedby={`error-${g.nombre}`}>
+          <legend class="pregunta">{g.pregunta}</legend>
+          <div class="opciones">
+            {g.opciones.map((o) => (
+              <label class="opcion">
+                <input type="radio" name={g.nombre} value={o.id} required data-mensaje="Elegí una opción." />
+                <span>{o.texto}</span>
+              </label>
+            ))}
+          </div>
+          <p class="error" id={`error-${g.nombre}`} data-error={g.nombre} hidden />
+        </fieldset>
+      ))
+    }
+
+    <fieldset class="paso" data-paso>
+      <legend class="pregunta">{f.datos.titulo}</legend>
+
+      <label for="campo-nombre">{f.datos.nombre}</label>
+      <input
+        id="campo-nombre"
+        name="nombre"
+        type="text"
+        required
+        minlength="2"
+        maxlength="80"
+        autocomplete="name"
+        aria-describedby="error-nombre"
+        data-mensaje="Escribí tu nombre."
+      />
+      <p class="error" id="error-nombre" data-error="nombre" hidden></p>
+
+      <label for="campo-whatsapp">{f.datos.whatsapp}</label>
+      <input
+        id="campo-whatsapp"
+        name="whatsapp"
+        type="tel"
+        inputmode="tel"
+        required
+        maxlength="25"
+        autocomplete="tel-national"
+        aria-describedby="ayuda-whatsapp error-whatsapp"
+        data-mensaje="Escribí tu WhatsApp con código de área, sin 0 ni 15. Por ejemplo: 11 2345 6789."
+      />
+      <p class="ayuda" id="ayuda-whatsapp">{f.datos.whatsappAyuda}</p>
+      <p class="error" id="error-whatsapp" data-error="whatsapp" hidden></p>
+
+      <label for="campo-mail">{f.datos.mail}</label>
+      <input
+        id="campo-mail"
+        name="mail"
+        type="email"
+        inputmode="email"
+        required
+        maxlength="120"
+        autocomplete="email"
+        aria-describedby="error-mail"
+        data-mensaje="Revisá el mail."
+      />
+      <p class="error" id="error-mail" data-error="mail" hidden></p>
+
+      <label for="campo-negocio">{f.datos.negocioLink}</label>
+      <input
+        id="campo-negocio"
+        name="negocioLink"
+        type="text"
+        required
+        minlength="3"
+        maxlength="300"
+        autocomplete="off"
+        autocapitalize="off"
+        aria-describedby="ayuda-negocio error-negocioLink"
+        data-mensaje="Pegá el link de tu negocio en Google Maps o tu Instagram."
+      />
+      <p class="ayuda" id="ayuda-negocio">{f.datos.negocioLinkAyuda}</p>
+      <p class="error" id="error-negocioLink" data-error="negocioLink" hidden></p>
+
+      <p class="antes-de-enviar">
+        {f.lineaAntesDeEnviar}
+        <span class="horario"><Dato valor={sitio.contacto.horario} /></span>
+      </p>
+    </fieldset>
+
+    <!-- Trampa para robots: una persona no la ve ni la completa. -->
+    <div class="trampa" aria-hidden="true">
+      <label>
+        Sitio web
+        <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="acciones">
+      <button type="button" class="boton-secundario" data-volver hidden>{f.volver}</button>
+      <button type="button" class="boton" data-siguiente hidden>{f.siguiente}</button>
+      <button type="submit" class="boton" data-enviar>{f.enviar}</button>
+    </div>
+
+    <div class="fallo" role="alert" data-fallo hidden>
+      <p>{f.fallo}</p>
+      <a class="boton" data-fallo-enlace href="/no-se-envio" rel="noopener">{f.falloBoton}</a>
+    </div>
+
+    <p class="privacidad"><a href="/privacidad">{sitio.pie.privacidad}</a></p>
+  </form>
+</section>
+
+<script>
+  import '../scripts/formulario';
+</script>

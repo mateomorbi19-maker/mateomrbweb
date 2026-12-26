@@ -1,0 +1,26 @@
+---
+import { sitio } from '../datos/sitio';
+import { esPendiente } from '../lib/pendientes';
+
+const { url, linea } = sitio.video;
+---
+
+<div class="video">
+  {
+    esPendiente(url) ? (
+      <div class="video-marco video-pendiente">
+        <mark class="pendiente">{url}</mark>
+      </div>
+    ) : (
+      <div class="video-marco">
+        <iframe
+          src={url}
+          title={linea}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        />
+      </div>
+    )
+  }
+</div>
