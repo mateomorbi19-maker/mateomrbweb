@@ -1,0 +1,15 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+docs
+marca
+tests
+.env
+.env.*
+!.env.example
+Claude.md
+README.md
+.vscode
+.claude
