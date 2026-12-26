@@ -25,8 +25,8 @@ export const sitio = {
   },
 
   titulo: 'Que te lleguen más consultas, y que ninguna se quede sin respuesta.',
-  // Va debajo del título, después del precio: «$390.000 por mes. Sin contrato...».
-  subtitulo: 'Sin contrato y con garantía de 30 días.',
+  // Va debajo del título, después del precio: «$390.000 por mes. Con garantía...».
+  subtitulo: 'Con garantía de 30 días.',
   // Va al lado del formulario.
   bajada:
     'Primero te muestro gratis cómo quedaría tu negocio. Si después trabajamos juntos, tenés 30 días para probarlo: si no estás conforme, te devuelvo lo que pagaste.',
