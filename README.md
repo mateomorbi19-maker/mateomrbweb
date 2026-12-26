@@ -40,7 +40,7 @@ Los datos que faltan están escritos como `A COMPLETAR: ...`. Se ven marcados en
 
 | Variable | Para qué | Si falta |
 |---|---|---|
-| `DATABASE_URL` | Conexión al Postgres | En producción el formulario no puede guardar: la persona ve el botón para escribir por WhatsApp |
+| `DATABASE_URL` | Conexión al Postgres | En producción el formulario no puede guardar: la persona ve el botón para escribir por mail |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Cuenta de correo saliente | Las consultas se guardan igual, pero no llega el aviso |
 | `SMTP_FROM` | Remitente que se muestra (opcional) | Se usa `SMTP_USER` |
 | `AVISO_PARA` | Dirección que recibe los avisos | Las consultas se guardan igual, pero no llega el aviso |

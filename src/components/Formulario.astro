@@ -1,7 +1,6 @@
 ---
 import { OPCIONES_ORIGEN, OPCIONES_TRABAJO, OPCIONES_URGENCIA } from '../datos/formulario';
 import { sitio } from '../datos/sitio';
-import Dato from './Dato.astro';
 
 const f = sitio.formulario;
 
@@ -27,7 +26,8 @@ const grupos = [
     method="post"
     action="/api/consulta"
     data-formulario
-    data-whatsapp={sitio.contacto.whatsapp}
+    data-mail={sitio.contacto.mail}
+    data-asunto={sitio.noSeEnvio.asunto}
     data-saludo={sitio.noSeEnvio.mensaje}
     data-enviando={f.enviando}
   >
@@ -129,10 +129,7 @@ const grupos = [
       <p class="ayuda" id="ayuda-negocio">{f.datos.negocioLinkAyuda}</p>
       <p class="error" id="error-negocioLink" data-error="negocioLink" hidden></p>
 
-      <p class="antes-de-enviar">
-        {f.lineaAntesDeEnviar}
-        <span class="horario"><Dato valor={sitio.contacto.horario} /></span>
-      </p>
+      <p class="antes-de-enviar">{f.lineaAntesDeEnviar}</p>
     </fieldset>
 
     <!-- Trampa para robots: una persona no la ve ni la completa. -->
@@ -317,10 +314,6 @@ const grupos = [
   .antes-de-enviar {
     margin-top: 1.4rem;
     color: var(--tinta-2);
-  }
-
-  .horario {
-    display: block;
   }
 
   /* Trampa para robots: fuera de la vista. */

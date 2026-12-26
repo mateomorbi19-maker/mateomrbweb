@@ -1,5 +1,6 @@
-export function enlaceWhatsapp(numero: string, mensaje: string): string {
-  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+/** Enlace que abre un mail nuevo, ya dirigido y con el asunto y el texto escritos. */
+export function enlaceMail(mail: string, asunto: string, mensaje: string): string {
+  return `mailto:${mail}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
 }
 
 const ROTULOS: [campo: string, rotulo: string][] = [
@@ -9,7 +10,7 @@ const ROTULOS: [campo: string, rotulo: string][] = [
 ];
 
 /**
- * El mensaje que queda escrito en WhatsApp cuando el formulario no se pudo enviar,
+ * El mensaje que queda escrito en el mail cuando el formulario no se pudo enviar,
  * con lo que la persona ya había contestado.
  */
 export function mensajeDeRespaldo(saludo: string, respuestas: Record<string, string>): string {

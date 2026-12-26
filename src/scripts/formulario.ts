@@ -3,7 +3,7 @@
 // formulario se ve entero y se envía igual.
 
 import { normalizarWhatsapp } from '../lib/consulta';
-import { enlaceWhatsapp, mensajeDeRespaldo } from '../lib/whatsapp';
+import { enlaceMail, mensajeDeRespaldo } from '../lib/respaldo';
 
 const formulario = document.querySelector<HTMLFormElement>('form[data-formulario]');
 if (formulario) iniciar(formulario);
@@ -132,12 +132,15 @@ function iniciar(form: HTMLFormElement) {
     pasos[primerPaso].querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus();
   }
 
-  // No se pudo enviar: se ofrece seguir por WhatsApp con lo que ya contestó.
+  // No se pudo enviar: se ofrece seguir por mail con lo que ya contestó.
   function mostrarFallo(respuestas: Record<string, string>) {
-    const numero = form.dataset.whatsapp ?? '';
-    if (/^\d+$/.test(numero)) {
-      enlaceFallo.href = enlaceWhatsapp(numero, mensajeDeRespaldo(form.dataset.saludo ?? '', respuestas));
-      enlaceFallo.target = '_blank';
+    const mail = form.dataset.mail ?? '';
+    if (mail.includes('@')) {
+      enlaceFallo.href = enlaceMail(
+        mail,
+        form.dataset.asunto ?? '',
+        mensajeDeRespaldo(form.dataset.saludo ?? '', respuestas),
+      );
     }
     fallo.hidden = false;
     enlaceFallo.focus();

@@ -15,13 +15,9 @@ export const sitio = {
   },
 
   contacto: {
-    // Solo números, con 549 adelante. Ejemplo: 5491123456789
-    whatsapp: 'A COMPLETAR: WhatsApp de contacto',
     mail: 'mateomorbi19@gmail.com',
     // Sin arroba. Ejemplo: mateomrb
     instagram: 'mateomrb',
-    // Ejemplo: Lunes a viernes de 9 a 18
-    horario: 'A COMPLETAR: horario laboral',
   },
 
   titulo: 'Que te lleguen más consultas, y que ninguna se quede sin respuesta.',
@@ -178,8 +174,8 @@ export const sitio = {
     enviando: 'Enviando...',
     siguiente: 'Siguiente',
     volver: 'Volver',
-    fallo: 'No se pudo enviar. Escribime por WhatsApp y lo vemos ahí.',
-    falloBoton: 'Escribirme por WhatsApp',
+    fallo: 'No se pudo enviar. Escribime por mail y lo vemos ahí.',
+    falloBoton: 'Escribirme por mail',
   },
 
   gracias: {
@@ -197,7 +193,9 @@ export const sitio = {
 
   noSeEnvio: {
     titulo: 'No se pudo enviar tu pedido.',
-    texto: 'Escribime por WhatsApp y lo vemos ahí.',
+    texto: 'Escribime por mail y lo vemos ahí.',
+    // Asunto y primera línea del mail que queda escrito.
+    asunto: 'Pedido de demo y diagnóstico',
     mensaje: 'Hola, quise pedir mi demo y mi diagnóstico desde la web.',
   },
 };
