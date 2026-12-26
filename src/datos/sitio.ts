@@ -19,7 +19,7 @@ export const sitio = {
     whatsapp: 'A COMPLETAR: WhatsApp de contacto',
     mail: 'A COMPLETAR: mail de contacto',
     // Sin arroba. Ejemplo: mateomrb
-    instagram: 'A COMPLETAR: usuario de Instagram',
+    instagram: 'mateomrb',
     // Ejemplo: Lunes a viernes de 9 a 18
     horario: 'A COMPLETAR: horario laboral',
   },
