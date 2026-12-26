@@ -143,10 +143,6 @@ export const sitio = {
         pregunta: '¿En cuánto tiempo queda funcionando?',
         respuesta: 'En una semana desde que arrancamos.',
       },
-      {
-        pregunta: '¿Cómo se paga?',
-        respuesta: 'Por transferencia bancaria, todos los meses.',
-      },
     ],
   },
 
