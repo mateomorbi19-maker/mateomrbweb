@@ -1,32 +1,75 @@
 ---
+// El video se sirve desde el mismo sitio. Con la página se carga solo la portada:
+// el video empieza a bajar recién cuando la persona toca para verlo.
 import { sitio } from '../datos/sitio';
 import { esPendiente } from '../lib/pendientes';
 
-const { url, linea } = sitio.video;
+const { archivo, portada, linea, reproducir, duracion } = sitio.video;
 ---
 
 <div class="video">
   {
-    esPendiente(url) ? (
+    esPendiente(archivo) ? (
       <div class="video-marco video-pendiente">
-        <mark class="pendiente">{url}</mark>
+        <mark class="pendiente">{archivo}</mark>
       </div>
     ) : (
-      <div class="video-marco">
-        <iframe
-          src={url}
-          title={linea}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowfullscreen
-        />
+      <div class="video-marco" data-video>
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster={portada}
+          aria-label={linea}
+          width="1920"
+          height="1080"
+        >
+          <source src={archivo} type="video/mp4" />
+        </video>
+        {/* Sin JavaScript queda oculto y se usan los controles del navegador. */}
+        <button type="button" class="video-inicio" hidden>
+          <span class="video-boton" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="video-rotulo">
+            {reproducir}
+            <span class="video-duracion">{duracion}</span>
+          </span>
+        </button>
       </div>
     )
   }
 </div>
 
+<script>
+  for (const marco of document.querySelectorAll<HTMLElement>('[data-video]')) {
+    const video = marco.querySelector('video');
+    const inicio = marco.querySelector<HTMLButtonElement>('.video-inicio');
+    if (!video || !inicio) continue;
+
+    const pasarAlVideo = () => {
+      inicio.hidden = true;
+      video.controls = true;
+    };
+
+    // Hasta que arranca se ve la portada con un solo botón grande.
+    video.controls = false;
+    inicio.hidden = false;
+
+    inicio.addEventListener('click', () => {
+      pasarAlVideo();
+      video.play().catch(() => {});
+      video.focus();
+    });
+    video.addEventListener('play', pasarAlVideo);
+  }
+</script>
+
 <style>
   .video-marco {
+    position: relative;
     aspect-ratio: 16 / 9;
     display: grid;
     place-items: center;
@@ -36,9 +79,99 @@ const { url, linea } = sitio.video;
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
   }
 
-  .video-marco iframe {
+  .video-marco video {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    background: #0b0f0d;
+  }
+
+  .video-inicio {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
     border: 0;
+    color: var(--blanco);
+    font: inherit;
+    cursor: pointer;
+    background: linear-gradient(rgb(11 15 13 / 0.3), rgb(11 15 13 / 0.62));
+  }
+
+  .video-inicio[hidden] {
+    display: none;
+  }
+
+  .video-boton {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    color: var(--verde-oscuro);
+    background: var(--amarillo);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45);
+    transition: transform 0.15s ease;
+  }
+
+  .video-boton svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    /* El triángulo se ve centrado recién cuando se corre un poco a la derecha. */
+    margin-left: 0.15rem;
+  }
+
+  .video-rotulo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 1px 0.5rem rgb(0 0 0 / 0.7);
+  }
+
+  .video-duracion {
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .video-duracion::before {
+    content: '· ';
+  }
+
+  .video-inicio:hover .video-boton {
+    transform: scale(1.06);
+  }
+
+  .video-inicio:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: -3px;
+  }
+
+  @media (min-width: 60rem) {
+    .video-boton {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    .video-boton svg {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+
+    .video-rotulo {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-boton {
+      transition: none;
+    }
   }
 </style>

@@ -30,7 +30,12 @@ export const sitio = {
     'Para negocios de servicios de toda Argentina que consiguen trabajo pasando presupuestos o respondiendo consultas.',
 
   video: {
-    url: 'A COMPLETAR: enlace del video',
+    // El archivo y su portada están en public/video. Si cambia el video, va con otro nombre
+    // (la fecha), para que nadie vea el anterior guardado en su navegador.
+    archivo: '/video/vsl-2026-12-28.mp4',
+    portada: '/video/vsl-2026-12-28.jpg',
+    reproducir: 'Ver el video',
+    duracion: '5 min',
     // No se ve: es el nombre del video para quien usa lector de pantalla.
     linea: 'Mirá este video corto: te cuento qué hago, para quién es y cuánto sale.',
   },
